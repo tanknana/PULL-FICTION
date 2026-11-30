@@ -1,0 +1,44 @@
+name: Sync Pull Fiction raids
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-pull-fiction-raids
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Fetch upcoming Raid-Helper events
+        env:
+          RH_API_KEY: ${{ secrets.RH_API_KEY }}
+          RH_EVENTS_URL: ${{ vars.RH_EVENTS_URL }}
+        run: python3 sync_raid_helper.py
+      - name: Fetch WoW Retail guild roster
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: python3 sync_wow_guild.py
+      - name: Save updated events
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Publish site and updated events
+        id: deployment
+        uses: actions/deploy-pages@v4
