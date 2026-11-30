@@ -1,4 +1,4 @@
-name: Sync Pull Fiction raids
+nname: Sync Pull Fiction raids
 
 on:
   workflow_dispatch:
