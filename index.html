@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calendrier des raids, roster et statistiques de Pull Fiction, guilde WoW sur Archimonde en Europe.">
+<title>Pull Fiction — Guilde WoW</title>
+<style>
+:root{--bg:#101116;--panel:#191b24;--panel2:#20232e;--line:#303341;--text:#f4f1e9;--muted:#a5a6b2;--gold:#e8bd68;--gold2:#ffe5a3;--green:#75c69a;--blue:#82b8ed;--purple:#c6a0fa;--red:#f08b8b;--orange:#efa865}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#342a3e 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{border-bottom:1px solid #ffffff14;background:#101116d9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.01em}.crest{width:38px;height:38px;border:1px solid #e8bd6870;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:20px;background:linear-gradient(145deg,#42331c,#1a1920)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}nav{display:flex;gap:25px;color:var(--muted);font-size:13px}nav a:hover{color:var(--gold2)}.status{font-size:12px;color:var(--green);white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px #75c69a80}
+.hero{padding:62px 0 32px;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:end}.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}.hero h1{font:500 clamp(40px,6.5vw,72px)/.99 Georgia,serif;letter-spacing:-.045em;margin:14px 0}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);max-width:620px;margin:0;font-size:15px}.season{border:1px solid #e8bd6840;background:linear-gradient(135deg,#28241e,#191b24);border-radius:16px;padding:19px 20px}.season label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}.season strong{display:block;font:22px Georgia,serif;margin:6px 0}.season span{color:var(--muted);font-size:12px}
+.guild-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.guild-link{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #e8bd6855;border-radius:10px;background:#24232a;color:var(--gold2);font-size:12px;font-weight:700;transition:background .2s,border-color .2s}.guild-link:hover{background:#302a20;border-color:var(--gold)}
+.twitch-player-wrap{overflow-x:auto;border-radius:10px}.twitch-player{min-width:400px;width:100%;height:480px}.twitch-state{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:var(--muted);font-size:13px}.twitch-state i{width:9px;height:9px;border-radius:50%;background:#858692;display:inline-block}.twitch-state.live{color:#ff7777}.twitch-state.live i{background:#ff5555;box-shadow:0 0 12px #ff555588}
+.event-card{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}.event-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.event-card .raid{border:0;padding-bottom:8px}.signup-details{margin:0 0 4px 76px;color:var(--muted);font-size:11px}.signup-details summary{cursor:pointer;color:var(--gold2)}.signup-details ul{margin:6px 0;padding-left:18px;columns:2}.signup-details li{padding:2px 0}.recruit-box{display:flex;align-items:center;justify-content:space-between;gap:20px}.recruit-copy h2{margin:2px 0 8px;font:24px Georgia,serif}.recruit-copy p{margin:0;color:var(--muted);font-size:13px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px auto 52px}.stat,.box{background:linear-gradient(145deg,#1d2029,#171920);border:1px solid var(--line);border-radius:14px}.stat{padding:17px 18px}.stat .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat strong{font:27px Georgia,serif;display:block;margin:6px 0 2px}.stat small{color:var(--green);font-size:11px}.section{margin:0 auto 52px}.heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 17px}.heading h2{font:26px Georgia,serif;margin:4px 0}.heading p{color:var(--muted);font-size:12px;margin:0}.tag{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:15px}.box{padding:20px}.raid{display:grid;grid-template-columns:61px 1fr auto;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.raid:last-child{border-bottom:0;padding-bottom:0}.date{background:#27252a;border:1px solid #ffffff10;border-radius:10px;text-align:center;padding:7px 4px}.date b{font:19px Georgia,serif;display:block;color:var(--gold2)}.date span{font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.raid h3{font-size:14px;margin:0 0 3px}.raid p{font-size:11px;color:var(--muted);margin:0}.pill{font-size:10px;border:1px solid #75c69a55;color:var(--green);padding:5px 8px;border-radius:99px;white-space:nowrap}.pill.next{border-color:#e8bd6855;color:var(--gold)}.att-title{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:13px}.attendance{display:grid;gap:14px}.att-row{display:grid;grid-template-columns:95px 1fr 35px;align-items:center;gap:10px;font-size:12px}.bar{height:7px;background:#30323c;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8c6530,var(--gold2))}.att-row b{font-size:11px;text-align:right;color:var(--gold2)}
+.roster-tools{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 12px;font:inherit;font-size:11px;cursor:pointer}.filter:hover,.filter.active{color:var(--gold2);border-color:#e8bd6870;background:#28251f}.table-wrap{overflow-x:auto}.roster{width:100%;border-collapse:collapse;min-width:620px}.roster th{text-align:left;color:#838592;font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:11px 12px;border-bottom:1px solid var(--line)}.roster td{padding:12px;border-bottom:1px solid #ffffff0c;font-size:12px}.roster tr:last-child td{border:0}.player{font-weight:700}.realm{color:var(--muted);font-size:10px;margin-left:5px}.class{font-size:11px;font-weight:700}.role{font-size:10px;color:var(--muted);background:#ffffff0b;padding:4px 8px;border-radius:99px}.druid{color:#ff7c0a}.paladin{color:#f48cba}.warrior{color:#c69b6d}.mage{color:#3fc7eb}.priest{color:#fff}.hunter{color:#aad372}.rogue{color:#fff468}.warlock{color:#8788ee}.shaman{color:#0070dd}.monk{color:#00ff98}.dh{color:#a330c9}.dk{color:#c41e3a}.attendance-num{color:var(--gold2);font-variant-numeric:tabular-nums}.loot{color:var(--muted)}.note{color:var(--muted);font-size:11px;margin:13px 0 0}.footer{border-top:1px solid var(--line);padding:20px 0 30px;color:#858692;font-size:11px;display:flex;justify-content:space-between;gap:15px}.footer b{color:var(--gold)}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.nav{min-height:65px}nav{gap:13px}.status{display:none}.hero{grid-template-columns:1fr;padding-top:42px;gap:20px}.season{max-width:400px}.stats{grid-template-columns:repeat(2,1fr);margin-bottom:40px}.grid2{grid-template-columns:1fr}.section{margin-bottom:40px}.heading{align-items:start;flex-direction:column;gap:10px}.footer{flex-direction:column}}@media(max-width:440px){nav{gap:10px}nav a{font-size:11px}.brand{font-size:13px}.brand small{font-size:8px}.crest{width:34px;height:34px}.hero h1{font-size:45px}.stat{padding:14px}.stat strong{font-size:24px}.box{padding:15px}.raid{grid-template-columns:51px 1fr auto;gap:10px}.pill{font-size:9px;padding:4px 6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="#haut"><span class="crest">✦</span><span>PULL FICTION<small>Guilde WoW · EU · Archimonde</small></span></a><nav aria-label="Navigation"><a href="#raids">Raids</a><a href="#historique">Historique</a><a href="#twitch">Twitch</a><a href="#stats">Stats</a><a href="#roster">Roster</a></nav><div class="status"><i class="dot"></i>Connexion en attente</div></div></header>
+<main class="wrap" id="haut">
+<section class="hero"><div><div class="kicker">Guilde WoW Retail · Archimonde · Europe</div><h1>Ensemble, vers<br><span>le prochain boss.</span></h1><p>Calendrier et inscriptions synchronisés depuis Raid-Helper. Le roster affiche les personnages de Pull Fiction via l’API Blizzard.</p><div class="guild-links"><a class="guild-link" href="https://discord.gg/RaBYG3mQ4" target="_blank" rel="noopener noreferrer">Rejoindre le Discord ↗</a><a class="guild-link" href="https://fr.warcraftlogs.com/user/calendar/2891518" target="_blank" rel="noopener noreferrer">Calendrier Warcraft Logs ↗</a></div></div><aside class="season"><label>Pull Fiction · Archimonde EU</label><strong id="guild-summary">Roster en attente</strong><span id="guild-summary-note">Connexion à l’API Blizzard à configurer.</span></aside></section>
+<section class="section box recruit-box" id="recrutement"><div class="recruit-copy"><div class="tag">Nous recrutons</div><h2>Pull Fiction recrute pour sa S3 !</h2><p>Les raids approchent et on veut les meilleurs ! Nous cherchons en priorité des soigneurs, voleurs et démonistes, mais tous les profils sont les bienvenus. Fun, tryhard et bonne ambiance : rejoins-nous et progresse avec une guilde en 8/8 HM.</p></div><a class="guild-link" href="https://discord.gg/RaBYG3mQ4" target="_blank" rel="noopener noreferrer">Nous rejoindre ↗</a></section>
+<section class="stats" id="stats" aria-label="Statistiques de la guilde"><article class="stat"><div class="label">Personnages du roster</div><strong id="guild-member-count">—</strong><small>API Blizzard</small></article><article class="stat"><div class="label">Classes représentées</div><strong id="guild-class-count">—</strong><small>API Blizzard</small></article><article class="stat"><div class="label">Raids à venir</div><strong id="stat-event-count">—</strong><small>Raid-Helper</small></article><article class="stat"><div class="label">Inscriptions à venir</div><strong id="stat-signup-count">—</strong><small>Raid-Helper</small></article></section>
+<section class="section" id="raids"><div class="heading"><div><div class="tag">À vos calendriers</div><h2>Jours de raid</h2></div><p>Événements et inscriptions récupérés depuis Raid-Helper.</p></div><div class="grid2"><div class="box" id="raid-list"><p class="note">Chargement des événements Raid-Helper…</p></div><div class="box"><div class="att-title"><span>Statistiques de présence</span><span>Pull Fiction</span></div><div class="attendance"><p class="note">Les présences réelles ne sont pas encore disponibles. Consulte la section « Raids passés » pour revoir les événements terminés.</p></div></div></div></section>
+<section class="section" id="historique"><div class="heading"><div><div class="tag">Archives</div><h2>Raids passés</h2></div><p>Événements terminés récemment, récupérés depuis Raid-Helper.</p></div><div class="box" id="past-raid-list"><p class="note">Chargement de l’historique…</p></div></section>
+<section class="section" id="twitch"><div class="heading"><div><div class="tag">En direct</div><h2>La chaîne de Puncky44</h2></div><a class="guild-link" href="https://www.twitch.tv/puncky44" target="_blank" rel="noopener noreferrer">Ouvrir Twitch ↗</a></div><div class="box"><div class="twitch-state" id="twitch-state"><i></i><span>Vérification du direct…</span></div><div class="twitch-player-wrap"><div class="twitch-player" id="twitch-player"></div></div></div></section>
+<section class="section" id="roster"><div class="heading"><div><div class="tag">Les aventuriers</div><h2>Roster de la guilde</h2></div><div class="roster-tools"><span class="filter">Source : API Blizzard</span></div></div><div class="box table-wrap"><table class="roster"><thead><tr><th>Personnage</th><th>Classe</th><th>Niveau</th><th>Rang</th><th>Race</th></tr></thead><tbody id="roster-body"><tr><td colspan="5" class="note">En attente de connexion au roster Retail de Blizzard.</td></tr></tbody></table></div><p class="note" id="roster-status">Aucun personnage de démonstration n’est affiché.</p></section>
+<footer class="footer"><span><b>PULL FICTION</b> · Guilde WoW Retail · Archimonde (Europe)</span><span>Données affichées depuis Blizzard et Raid-Helper · © <span id="year"></span></span></footer>
+</main><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+(function loadTwitchStatus(){
+  const state=document.querySelector("#twitch-state");
+  const label=state.querySelector("span");
+  const script=document.createElement("script");
+  script.src="https://player.twitch.tv/js/embed/v1.js";
+  script.onload=()=>{
+    try{
+      const player=new Twitch.Player("twitch-player",{width:"100%",height:480,channel:"puncky44",parent:[window.location.hostname],autoplay:false,muted:true});
+      player.addEventListener(Twitch.Player.ONLINE,()=>{state.classList.add("live");label.textContent="Puncky44 est en direct sur Twitch !";});
+      player.addEventListener(Twitch.Player.OFFLINE,()=>{state.classList.remove("live");label.textContent="Puncky44 est hors ligne pour le moment.";});
+    }catch(error){label.textContent="Statut indisponible · ouvre la chaîne Twitch.";}
+  };
+  script.onerror=()=>{label.textContent="Statut indisponible · ouvre la chaîne Twitch.";};
+  document.head.append(script);
+})();
+</script>
+<script>
+(async function loadRaidHelperEvents(){
+  const list=document.querySelector("#raids .grid2 .box:first-child");
+  const historyList=document.querySelector("#past-raid-list");
+  const status=document.createElement("p");status.className="note";status.id="sync-status";list.after(status);
+  const headerStatus=document.querySelector("header .status");
+  const seasonTitle=document.querySelector(".season strong");
+  const seasonDescription=document.querySelector(".season span");
+  try{
+    const response=await fetch("raids.json?updated="+Date.now(),{cache:"no-store"});
+    const data=await response.json();
+    const rows=Array.isArray(data.events)?data.events:[];
+    document.querySelector("#stat-event-count").textContent=String(rows.length);
+    document.querySelector("#stat-signup-count").textContent=String(rows.reduce((total,event)=>total+(Number(event.signupCount)||0),0));
+    if(data.lastUpdated){
+      headerStatus.innerHTML="<i class=\"dot\"></i>Raid-Helper synchronisé";
+      seasonTitle.textContent="Calendrier synchronisé";
+      seasonDescription.textContent="Dernière mise à jour : "+new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}).format(new Date(data.lastUpdated))+".";
+    } else {
+      headerStatus.innerHTML="<i class=\"dot\"></i>Synchronisation en attente";
+      seasonTitle.textContent="Connexion Raid-Helper en attente";
+      seasonDescription.textContent="Le calendrier apparaîtra après la première synchronisation.";
+    }
+    list.replaceChildren();
+    if(!rows.length){
+      const empty=document.createElement("p");empty.className="note";empty.textContent=data.lastUpdated?"Aucun raid à venir n’est encore publié dans Raid-Helper.":"En attente de la première synchronisation Raid-Helper.";list.append(empty);
+    } else {
+      rows.slice(0,6).forEach((event,index)=>{
+        const card=document.createElement("div");card.className="event-card";
+        const row=document.createElement("div");row.className="raid";
+        const date=document.createElement("div");date.className="date";
+        const when=new Date(event.startTime);
+        const day=document.createElement("b");day.textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"short",timeZone:"Europe/Paris"}).format(when).replace(".","").toUpperCase();
+        const time=document.createElement("span");time.textContent=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(when);date.append(day,time);
+        const details=document.createElement("div");const title=document.createElement("h3");title.textContent=event.title||"Raid de guilde";const info=document.createElement("p");info.textContent=event.signupCount+" inscription(s)";details.append(title,info);
+        const pill=document.createElement("span");pill.className="pill"+(index===0?" next":"");pill.textContent=index===0?"Prochain":"A venir";
+        row.append(date,details,pill);if(event.url){const link=document.createElement("a");link.href=event.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label","Ouvrir l evenement dans Raid-Helper");link.append(row);card.append(link);}else card.append(row);
+        const signups=Array.isArray(event.signups)?event.signups:[];
+        if(signups.length){const detailsList=document.createElement("details");detailsList.className="signup-details";const summary=document.createElement("summary");summary.textContent="Voir les inscrits ("+signups.length+")";const names=document.createElement("ul");signups.forEach(signup=>{const item=document.createElement("li");const parts=[signup.name||"Inscrit",signup.role,signup.status].filter(Boolean);item.textContent=parts.join(" · ");names.append(item);});detailsList.append(summary,names);card.append(detailsList);}
+        else if(Number(event.signupCount)>0){const note=document.createElement("p");note.className="note signup-details";note.textContent="Raid-Helper indique le nombre d’inscrits, mais ne fournit pas leurs noms dans cette réponse.";card.append(note);}
+        list.append(card);
+      });
+    }
+    const pastRows=Array.isArray(data.pastEvents)?data.pastEvents:[];
+    historyList.replaceChildren();
+    if(!pastRows.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucun raid passé récent n’a été renvoyé par Raid-Helper.";historyList.append(empty);}
+    else pastRows.slice(0,20).forEach(event=>{
+      const row=document.createElement("div");row.className="raid";
+      const date=document.createElement("div");date.className="date";const when=new Date(event.startTime);
+      const day=document.createElement("b");day.textContent=new Intl.DateTimeFormat("fr-FR",{day:"2-digit",timeZone:"Europe/Paris"}).format(when);
+      const month=document.createElement("span");month.textContent=new Intl.DateTimeFormat("fr-FR",{month:"short",timeZone:"Europe/Paris"}).format(when).replace(".","").toUpperCase();date.append(day,month);
+      const details=document.createElement("div");const title=document.createElement("h3");title.textContent=event.title||"Raid de guilde";const info=document.createElement("p");info.textContent=event.signupCount+" inscription(s)";details.append(title,info);row.append(date,details);
+      if(event.url){const link=document.createElement("a");link.href=event.url;link.target="_blank";link.rel="noopener noreferrer";link.append(row);historyList.append(link);}else historyList.append(row);
+    });
+    status.textContent=data.lastUpdated?"Synchronise le "+new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}).format(new Date(data.lastUpdated))+" (heure de Paris).":"Les donnees apparaitront apres la premiere synchronisation.";
+  }catch(error){headerStatus.innerHTML="<i class=\"dot\"></i>Synchronisation indisponible";seasonTitle.textContent="Calendrier indisponible";seasonDescription.textContent="La dernière synchronisation n’a pas pu être chargée.";status.textContent="Calendrier Raid-Helper indisponible pour le moment.";}
+})();
+(async function loadGuildRoster(){
+  const body=document.querySelector("#roster-body");
+  const rosterStatus=document.querySelector("#roster-status");
+  const seasonTitle=document.querySelector("#guild-summary");
+  const seasonNote=document.querySelector("#guild-summary-note");
+  const classNames={
+    "chasseur":"hunter","mage":"mage","paladin":"paladin","druide":"druid",
+    "guerrier":"warrior","pretre":"priest","demoniste":"warlock","voleur":"rogue",
+    "chaman":"shaman","moine":"monk","chevalier de la mort":"dk","chasseur de demons":"dh","evocateur":"evoker"
+  };
+  const classesById={1:"Guerrier",2:"Paladin",3:"Chasseur",4:"Voleur",5:"Prêtre",6:"Chevalier de la mort",7:"Chaman",8:"Mage",9:"Démoniste",10:"Moine",11:"Druide",12:"Chasseur de démons",13:"Évocateur"};
+  const racesById={1:"Humain",2:"Orc",3:"Nain",4:"Elfe de la nuit",5:"Mort-vivant",6:"Tauren",7:"Gnome",8:"Troll",9:"Gobelin",10:"Elfe de sang",11:"Draeneï",22:"Worgen",24:"Pandaren",27:"Sacrenuit",28:"Tauren de Haut-Roc",29:"Elfe du Vide",30:"Draeneï sancteforge",31:"Troll zandalari",32:"Kultirassien",34:"Nain sombrefer",35:"Vulpera",36:"Orc mag'har",37:"Mécagnome",52:"Dracthyr",70:"Nain terrestre"};
+  try{
+    const response=await fetch("guild.json?updated="+Date.now(),{cache:"no-store"});
+    const data=await response.json();
+    const members=Array.isArray(data.members)?data.members:[];
+    const classes=[...new Set(members.map(member=>member.class||classesById[member.classId]).filter(Boolean))];
+    document.querySelector("#guild-member-count").textContent=String(members.length);
+    document.querySelector("#guild-class-count").textContent=String(classes.length);
+    if(!data.lastUpdated){
+      seasonTitle.textContent="Roster en attente";
+      seasonNote.textContent=data.error||"Connexion à l’API Blizzard à configurer.";
+      rosterStatus.textContent="Ajoute les identifiants API Blizzard aux secrets GitHub pour charger les vrais personnages.";
+      return;
+    }
+    seasonTitle.textContent=members.length+" personnages au roster";
+    seasonNote.textContent="Synchronisé le "+new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}).format(new Date(data.lastUpdated))+".";
+    body.replaceChildren();
+    if(!members.length){
+      const row=document.createElement("tr"),cell=document.createElement("td");cell.colSpan=5;cell.className="note";cell.textContent="L’API Blizzard n’a renvoyé aucun personnage pour cette guilde.";row.append(cell);body.append(row);
+    } else {
+      members.forEach(member=>{
+        const row=document.createElement("tr");
+        const name=document.createElement("td"),player=document.createElement("span"),realm=document.createElement("span");player.className="player";player.textContent=member.name||"—";realm.className="realm";realm.textContent=member.realm||"Archimonde";name.append(player,realm);
+        const characterClass=member.class||classesById[member.classId]||"";const classCell=document.createElement("td"),classLabel=document.createElement("span"),classKey=characterClass.toLocaleLowerCase("fr-FR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");classLabel.className="class "+(classNames[classKey]||"");classLabel.textContent=characterClass||"—";classCell.append(classLabel);
+        const level=document.createElement("td");level.textContent=member.level?String(member.level):"—";
+        const rank=document.createElement("td");rank.textContent=member.rank===0?"Maître de guilde":(member.rank!==null&&member.rank!==undefined?"Rang "+member.rank:"—");
+        const race=document.createElement("td");race.textContent=member.race||racesById[member.raceId]||"—";
+        row.append(name,classCell,level,rank,race);body.append(row);
+      });
+    }
+    rosterStatus.textContent="Roster Retail de Pull Fiction · données Blizzard.";
+  }catch(error){
+    seasonTitle.textContent="Roster indisponible";
+    seasonNote.textContent="La synchronisation Blizzard n’a pas pu être chargée.";
+    rosterStatus.textContent="Vérifie l’exécution Sync Pull Fiction raids dans GitHub Actions.";
+  }
+})();
+</script>
+</body></html>
